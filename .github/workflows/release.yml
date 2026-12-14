@@ -1,12 +1,14 @@
 name: Build and publish mod release
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build-and-release:
@@ -27,9 +29,27 @@ jobs:
           gradle-version: '9.6.0'
 
       - name: Build Fabric mod
-        run: gradle --no-daemon clean build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon clean build > build.log 2>&1
+          result=$?
+          cat build.log
+          if [ "$result" -ne 0 ]; then
+            {
+              printf 'Tagged/branch build failed for `%s`. Last build output follows:\n\n```text\n' "$GITHUB_REF_NAME"
+              tail -c 7000 build.log
+              printf '\n```'
+            } > build-diagnostic.md
+            gh api repos/Waldas1981/AFHAWFHOAWFHOIAHFOAH/issues/1/comments \
+              -f body="$(cat build-diagnostic.md)" || true
+            exit "$result"
+          fi
 
       - name: Publish release with the built mod jar
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
