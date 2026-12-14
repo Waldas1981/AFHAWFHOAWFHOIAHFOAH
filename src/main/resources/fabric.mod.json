@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "adaptive_pvp",
+  "version": "${version}",
+  "name": "Adaptive PvP Assistant",
+  "description": "Opt-in client-side PvP training assistant for permitted environments. No anti-cheat evasion.",
+  "authors": ["AFHAWFHOAWFHOIAHFOAH contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.afhawfho.pvp.AdaptivePvpClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
