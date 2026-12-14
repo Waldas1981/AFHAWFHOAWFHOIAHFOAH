@@ -23,7 +23,7 @@ From the project root, with Gradle 9.6.0 and JDK 25 installed:
 gradle build
 ```
 
-The output jar should be under `build/libs/`. A jar is **not** included in this source checkout. This environment had neither Java nor Gradle installed, so no compiled jar or successful build is claimed here.
+The output jar should be under `build/libs/`. A jar is **not** included in this source checkout. This environment had neither Java nor Gradle installed, so no local compiled jar or successful local build is claimed here. Pushing a `v*` tag runs the GitHub Actions release workflow, which builds the project on Java 25 / Gradle 9.6.0 and publishes the runtime jar only if the build succeeds.
 
 ## Install and use
 

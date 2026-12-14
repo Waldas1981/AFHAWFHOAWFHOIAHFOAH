@@ -6,6 +6,7 @@
 - **Git whitespace check:** `git diff --check` — run before delivery.
 - **Gradle compile/build:** attempted `gradle build` — failed immediately with `gradle: command not found` (exit 127). `java -version` likewise reported `java: command not found`; there is no wrapper in the checkout. Therefore dependency resolution, compilation, and packaging were not run, and there is no build result or `.jar`.
 - **Minecraft client/gameplay:** not run. No Minecraft client/runtime is available in the workspace.
+- **GitHub release build:** configured in `.github/workflows/release.yml` to build tagged sources and publish the runtime jar only after a successful build. The workflow result must be checked before claiming a release asset exists.
 
 ## Repeatable manual test matrix (required before calling gameplay verified)
 
