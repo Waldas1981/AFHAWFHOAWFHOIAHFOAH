@@ -21,7 +21,7 @@ controller = (ROOT / "src/client/java/dev/afhawfho/pvp/PvPController.java").read
 screen = (ROOT / "src/client/java/dev/afhawfho/pvp/DashboardScreen.java").read_text()
 settings = (ROOT / "src/client/java/dev/afhawfho/pvp/Settings.java").read_text()
 
-check("KeyMappingHelper.registerKeyMapping" in client and "KEY_LEFT_BRACKET" in client,
+check("KeyMappingHelper.registerKeyMapping" in client and "SDL_SCANCODE_LEFTBRACKET" in client,
       "menu is registered as a configurable bracket key mapping")
 check("KEY_END" in client and "Emergency Stop" in screen, "emergency stop key and UI action are wired")
 check("CONTROLLER.tick(client)" in client and "CONTROLLER.start" in screen and "CONTROLLER.stop" in screen,

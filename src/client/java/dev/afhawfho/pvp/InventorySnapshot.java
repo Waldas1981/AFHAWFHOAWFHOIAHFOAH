@@ -1,5 +1,6 @@
 package dev.afhawfho.pvp;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,9 +17,12 @@ public record InventorySnapshot(Map<String, Integer> itemCounts, boolean sword, 
     public static InventorySnapshot scan(Player player) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         Inventory inventory = player.getInventory();
-        inventory.items.forEach(stack -> add(counts, stack));
-        inventory.armor.forEach(stack -> add(counts, stack));
-        inventory.offhand.forEach(stack -> add(counts, stack));
+        inventory.getNonEquipmentItems().forEach(stack -> add(counts, stack));
+        add(counts, player.getItemBySlot(EquipmentSlot.HEAD));
+        add(counts, player.getItemBySlot(EquipmentSlot.CHEST));
+        add(counts, player.getItemBySlot(EquipmentSlot.LEGS));
+        add(counts, player.getItemBySlot(EquipmentSlot.FEET));
+        add(counts, player.getItemBySlot(EquipmentSlot.OFFHAND));
 
         boolean sword = has(counts, "sword");
         boolean axe = has(counts, "axe");

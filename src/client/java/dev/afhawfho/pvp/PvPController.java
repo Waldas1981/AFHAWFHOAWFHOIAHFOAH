@@ -2,6 +2,7 @@ package dev.afhawfho.pvp;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -161,15 +162,13 @@ public final class PvPController {
 
     private int fingerprint(LocalPlayer player) {
         int result = 1;
-        for (var stack : player.getInventory().items) {
+        for (var stack : player.getInventory().getNonEquipmentItems()) {
             result = 31 * result + stack.getCount();
             if (!stack.isEmpty()) result = 31 * result + stack.getItem().hashCode();
         }
-        for (var stack : player.getInventory().armor) {
-            result = 31 * result + stack.getCount();
-            if (!stack.isEmpty()) result = 31 * result + stack.getItem().hashCode();
-        }
-        for (var stack : player.getInventory().offhand) {
+        for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.OFFHAND}) {
+            var stack = player.getItemBySlot(slot);
             result = 31 * result + stack.getCount();
             if (!stack.isEmpty()) result = 31 * result + stack.getItem().hashCode();
         }

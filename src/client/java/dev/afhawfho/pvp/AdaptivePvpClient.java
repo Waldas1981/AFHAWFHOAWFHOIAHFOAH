@@ -28,7 +28,7 @@ public final class AdaptivePvpClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "controls"));
         openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.adaptive_pvp.open_menu", InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_LEFT_BRACKET, category));
+                47, category)); // SDL_SCANCODE_LEFTBRACKET on Minecraft 26.3; user-rebindable in Controls.
         emergencyStop = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.adaptive_pvp.emergency_stop", InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_END, category));
