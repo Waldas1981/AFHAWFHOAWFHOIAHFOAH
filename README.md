@@ -10,7 +10,7 @@ A small, opt-in **client-side training assistant** for permitted single-player, 
 - Fabric Loader **0.19.5 or newer** (tested version is not available in this workspace)
 - Fabric API **0.169.4+26.3**
 - Java **25**
-- Fabric Loom **1.17.0** with Gradle **9.6.0** as recommended for 26.3 by Fabric's 26.3 announcement
+- Fabric Loom **1.17.21** with Gradle **9.6.0** (Fabric's 26.3 announcement recommends the Loom 1.17 / Gradle 9.6.0 line)
 - Gradle 9.6.0 (no wrapper is included in this checkout)
 
 The project uses Loom's non-remapping plugin and Mojang's unobfuscated names for Minecraft 26.x.
