@@ -4,9 +4,10 @@
 
 - **Python static project checks:** `python3 scripts/validate_project.py` — passed all 12 checks: metadata JSON/entrypoint, keybindings, controller/UI wiring, input release, session-only permission, 26.3 screen/widget API usage, inventory wiring, and documentation presence.
 - **Git whitespace check:** `git diff --check` — run before delivery.
-- **Gradle compile/build:** attempted `gradle build` — failed immediately with `gradle: command not found` (exit 127). `java -version` likewise reported `java: command not found`; there is no wrapper in the checkout. Therefore dependency resolution, compilation, and packaging were not run, and there is no build result or `.jar`.
-- **Minecraft client/gameplay:** not run. No Minecraft client/runtime is available in the workspace.
-- **GitHub release build:** configured in `.github/workflows/release.yml` to build tagged sources and publish the runtime jar only after a successful build. The workflow result must be checked before claiming a release asset exists.
+- **Local Gradle compile/build:** attempted `gradle build` — unavailable (`gradle: command not found`, exit 127). `java -version` likewise reported `java: command not found`; this workspace has no wrapper.
+- **Remote Gradle compile/build:** GitHub Actions run [49329193354](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/actions/runs/49329193354) succeeded on commit `40ffb72` using Java 25 and Gradle 9.6.0. `clean build` completed successfully, including client compilation and jar packaging. The release-publish step was correctly skipped because this was a manual branch validation, not a tag run.
+- **Minecraft client/gameplay:** not run. A successful compile/package is not a Minecraft launch or gameplay test.
+- **GitHub release build:** `.github/workflows/release.yml` builds tagged sources and publishes the runtime jar only after a successful build. A tag-based run must complete before claiming the release asset exists.
 
 ## Repeatable manual test matrix (required before calling gameplay verified)
 

@@ -53,8 +53,8 @@ The controller only uses client-visible player/entity and inventory data. It doe
 
 ## Known limitations / risks
 
-- There is no in-game build/load/gameplay test yet. The source has only been statically reviewed in this workspace and metadata checks are in `TESTING.md`.
-- The workspace contains no Java runtime or Gradle installation, so compilation and runtime API compatibility remain unverified. In particular, a JDK 25 + Gradle 9.6.0 build is the first required follow-up.
+- A successful Java 25 / Gradle 9.6.0 GitHub Actions build is recorded in `TESTING.md`; compilation and jar packaging passed for the recorded commit. No in-game load or gameplay test has been performed.
+- This workspace has no local Java runtime or Gradle installation, so the build was verified remotely rather than locally. Runtime behavior and compatibility with modified servers still require testing.
 - No wrapper is included, so use a compatible system Gradle or add a checked-in wrapper in a Java-enabled development environment.
 - Inventory capability classification is a quick scan based partly on visible item display names; localization and server-defined items can affect detection. The scan is advisory; detected capabilities do not imply the associated tactic is implemented.
 - Target selection does not distinguish friends, teams, or server-defined combatants. Do not start it where attacking the nearest player would be unsafe or disallowed.
