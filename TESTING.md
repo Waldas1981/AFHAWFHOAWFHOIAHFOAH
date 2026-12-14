@@ -2,7 +2,7 @@
 
 ## Executed in this workspace
 
-- **Python static project checks:** `python3 scripts/validate_project.py` — passed all 12 checks: metadata JSON/entrypoint, keybindings, controller/UI wiring, input release, session-only permission, 26.3 screen/widget API usage, inventory wiring, and documentation presence.
+- **Python static project checks:** `python3 scripts/validate_project.py` — passed all 13 checks: metadata JSON/entrypoint, keybindings, controller/UI wiring, input release, session-only permission, attack-hold behavior, 26.3 screen/widget API usage, inventory wiring, and documentation presence.
 - **Git whitespace check:** `git diff --check` — passed before the latest commit.
 - **Local Gradle compile/build:** attempted `gradle build` — unavailable (`gradle: command not found`, exit 127). `java -version` likewise reported `java: command not found`; this workspace has no wrapper.
 - **Remote Gradle compile/build:** GitHub Actions run [49329193354](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/actions/runs/49329193354) succeeded on commit `40ffb72` using Java 25 and Gradle 9.6.0. `clean build` completed successfully, including client compilation and jar packaging. The release-publish step was correctly skipped because this was a manual branch validation, not a tag run.

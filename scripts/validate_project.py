@@ -35,6 +35,8 @@ check("extractRenderState(GuiGraphicsExtractor" in screen and "Button.builder" i
       "26.3 screen rendering and native button widgets are present")
 check("InventorySnapshot.scan" in controller and "findTarget" in controller,
       "inventory scan and target-selection paths are wired")
+check("keyAttack.setDown(true)" in controller and "awaiting cooldown" in controller,
+      "vanilla attack input remains held in range across cooldowns")
 check((ROOT / "RESEARCH.md").is_file() and (ROOT / "TESTING.md").is_file(),
       "research and test-status documentation exists")
 print("Static checks passed. No Java compilation or Minecraft runtime behavior is implied.")

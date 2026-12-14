@@ -1,8 +1,8 @@
 # Adaptive PvP Assistant (Fabric 26.3)
 
-A small, opt-in **client-side training assistant** for permitted single-player, private-server, and explicitly authorized test environments. It is intentionally not an anti-cheat bypass and does not conceal its behaviour. Server rules and permission cannot be inferred by the client, so the user must confirm permission each launch before AI actions can start.
+A small, opt-in **client-side training assistant** for permitted single-player, private-server, and explicitly authorized test environments. It is intentionally not an anti-cheat bypass and does not conceal its behaviour. There is no randomized click cadence, aim jitter, or attempt to make automation pass as a human player. Server rules and permission cannot be inferred by the client, so the user must confirm permission each launch before AI actions can start.
 
-> **Scope warning:** this is a functioning baseline, not the “ultimate” feature set in the request. Current automation only approaches the nearest visible player and applies a cooldown-aware attack input when in range. It does not implement healing, block placement, cobweb tactics, pickup navigation, kit-specific policies, opponent learning, or pathfinding. Those are explicitly shown as unavailable in the UI rather than advertised as working.
+> **Scope warning:** this is a functioning baseline, not the “ultimate” feature set in the request. Current automation only approaches the nearest visible player and holds vanilla attack input when in range. It does not implement healing, block placement, cobweb tactics, pickup navigation, kit-specific policies, opponent learning, or pathfinding. Those are explicitly shown as unavailable in the UI rather than advertised as working.
 
 ## Requirements and target
 
@@ -47,7 +47,7 @@ The controller only uses client-visible player/entity and inventory data. It doe
 - Start/Stop/Emergency Stop state management and release of movement/attack/use input mappings.
 - Safe pause/stop on unavailable player/world, death, and while any screen is open.
 - Client-visible inventory scan with a periodic/fingerprint-triggered refresh and capability summary for weapon, shield, ranged, healing, cobweb, block, mace, and pearl categories.
-- Basic nearest-player target selection (within 24 blocks), yaw/pitch steering, line-of-sight check, approach, optional sprint at distance, and attack input gated by the player's attack-strength scale.
+- Basic nearest-player target selection (within 24 blocks), yaw/pitch steering, line-of-sight check, approach, optional sprint at distance, and a held vanilla attack binding while in range; Minecraft handles the native attack cadence and cooldown.
 - Local properties config at `config/adaptive-pvp-assistant.properties`.
 - Diagnostics and explicit limitation messaging.
 

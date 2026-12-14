@@ -130,8 +130,12 @@ public final class PvPController {
         } else {
             client.options.keyUp.setDown(false);
             client.options.keySprint.setDown(false);
-            client.options.keyAttack.setDown(ready);
-            currentAction = ready ? "Attacking in range" : "Holding range for the attack cooldown";
+            // Hold the normal vanilla attack binding while safely in range. Minecraft itself
+            // handles attack-repeat cadence and its combat cooldown; do not synthesize CPS/jitter.
+            client.options.keyAttack.setDown(true);
+            currentAction = ready
+                    ? "Holding vanilla attack input in range (cooldown ready)"
+                    : "Holding vanilla attack input in range (awaiting cooldown)";
         }
         client.options.keyDown.setDown(false);
         client.options.keyLeft.setDown(false);
