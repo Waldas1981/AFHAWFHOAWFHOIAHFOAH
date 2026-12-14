@@ -23,7 +23,7 @@ From the project root, with Gradle 9.6.0 and JDK 25 installed:
 gradle build
 ```
 
-The output jar should be under `build/libs/`. A jar is **not** included in this source checkout. This environment had neither Java nor Gradle installed, so no local compiled jar or successful local build is claimed here. Pushing a `v*` tag runs the GitHub Actions release workflow, which builds the project on Java 25 / Gradle 9.6.0 and publishes the runtime jar only if the build succeeds.
+The output jar should be under `build/libs/`. This workspace had neither Java nor Gradle installed, so the release jar was built by GitHub Actions on Java 25 / Gradle 9.6.0. **Download the published [v0.1.0 jar](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/releases/download/v0.1.0/adaptive-pvp-assistant-0.1.0.jar)** or view the [GitHub release](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/releases/tag/v0.1.0). Future `v*` tags build and publish the runtime jar only when the build succeeds.
 
 ## Install and use
 

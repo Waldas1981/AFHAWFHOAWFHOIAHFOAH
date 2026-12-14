@@ -3,9 +3,10 @@
 ## Executed in this workspace
 
 - **Python static project checks:** `python3 scripts/validate_project.py` — passed all 12 checks: metadata JSON/entrypoint, keybindings, controller/UI wiring, input release, session-only permission, 26.3 screen/widget API usage, inventory wiring, and documentation presence.
-- **Git whitespace check:** `git diff --check` — run before delivery.
+- **Git whitespace check:** `git diff --check` — passed before the latest commit.
 - **Local Gradle compile/build:** attempted `gradle build` — unavailable (`gradle: command not found`, exit 127). `java -version` likewise reported `java: command not found`; this workspace has no wrapper.
 - **Remote Gradle compile/build:** GitHub Actions run [49329193354](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/actions/runs/49329193354) succeeded on commit `40ffb72` using Java 25 and Gradle 9.6.0. `clean build` completed successfully, including client compilation and jar packaging. The release-publish step was correctly skipped because this was a manual branch validation, not a tag run.
+- **Tagged release build:** GitHub Actions run [49329840599](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/actions/runs/49329840599) succeeded on tag `v0.1.0` and published [`adaptive-pvp-assistant-0.1.0.jar`](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/releases/download/v0.1.0/adaptive-pvp-assistant-0.1.0.jar) to [GitHub Releases](https://github.com/Waldas1981/AFHAWFHOAWFHOIAHFOAH/releases/tag/v0.1.0). The first tag attempt encountered Maven Central HTTP 429 responses; rerunning the job succeeded.
 - **Minecraft client/gameplay:** not run. A successful compile/package is not a Minecraft launch or gameplay test.
 - **GitHub release build:** `.github/workflows/release.yml` builds tagged sources and publishes the runtime jar only after a successful build. A tag-based run must complete before claiming the release asset exists.
 
@@ -13,7 +14,7 @@
 
 | Feature | Setup / action | Expected result | Actual result here |
 |---|---|---|---|
-| Build | JDK 25 + Gradle 9.6.0; run `gradle build` | Dependency resolution and compile succeed; jar is produced | Not run — missing Java and Gradle |
+| Build | JDK 25 + Gradle 9.6.0; run `gradle build` | Dependency resolution and compile succeed; jar is produced | Passed remotely in GitHub Actions; local build not run (missing Java and Gradle) |
 | Fabric metadata | Launch Fabric 26.3 with matching API | Client entrypoint loads without errors | Not run |
 | Menu key | Enter a world, press `[`, rebind under Controls, try configured key | Dashboard opens from current mapping | Not run |
 | Buttons | Click all four tabs and each enabled button; tab through keyboard | Actions update state/settings; no dead hitboxes | Not run |
@@ -30,6 +31,6 @@
 ## Results record
 
 - **Static script:** run result recorded in the task completion response.
-- **Compilation:** not performed.
+- **Compilation / jar packaging:** passed on the tagged CI build; not performed locally.
 - **Automated tests:** no Java test suite exists yet; static Python validation is not a behavior test.
 - **Manual / in-game tests:** none performed.
